@@ -24,6 +24,7 @@ qt_add_qml_module(robotic-arm
     QML_FILES
         Main.qml
         RoboticArm.qml
+        Base.qml
 
     SOURCES
 )

@@ -20,26 +20,26 @@ Window {
 
         Node {
             eulerRotation.x: -20
-            position: Qt.vector3d(0, 150, 350)
+            position: Qt.vector3d(0, 30, 70)
 
             PerspectiveCamera {
                 id: camera
                 
-                SequentialAnimation on position.z {
-                    loops: Animation.Infinite
-                    NumberAnimation {
-                        from: 250
-                        to: -200
-                        duration: 500
-                        easing.type: Easing.InOutSine
-                    }
-                    NumberAnimation {
-                        from: -200
-                        to: 250
-                        duration: 500
-                        easing.type: Easing.InOutSine
-                    }
-                }
+                // SequentialAnimation on position.z {
+                //     loops: Animation.Infinite
+                //     NumberAnimation {
+                //         from: 250
+                //         to: -200
+                //         duration: 500
+                //         easing.type: Easing.InOutSine
+                //     }
+                //     NumberAnimation {
+                //         from: -200
+                //         to: 250
+                //         duration: 500
+                //         easing.type: Easing.InOutSine
+                //     }
+                // }
             }
         }
 
@@ -50,7 +50,7 @@ Window {
         }
 
         RoboticArm {
-            NumberAnimation on rotationAngle {
+            NumberAnimation on baseRotationAngle {
                 from: 0; to: 360; duration: 4000; loops: Animation.Infinite
             }
         }
