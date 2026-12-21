@@ -53,6 +53,13 @@ Window {
             NumberAnimation on baseRotationAngle {
                 from: 0; to: 360; duration: 4000; loops: Animation.Infinite
             }
+            
+            NumberAnimation on rotationAngleQ1 {
+                from: 0
+                to: 360
+                duration: 2000
+                loops: Animation.Infinite
+            }
         }
     }
 }

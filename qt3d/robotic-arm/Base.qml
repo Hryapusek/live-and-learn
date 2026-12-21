@@ -6,9 +6,8 @@ import RoboticArm
 
 Node {
     default property alias content: firstPivot.data
+    property alias rotationAngleQ1: firstPivot.rotationAngleQ1
     readonly property var vector3d: firstPivot.position
-
-    property double baseRotationAngle: 0
 
     readonly property double baseDiameterCm: 20
     readonly property double baseRadiusCm: 10
@@ -16,7 +15,6 @@ Node {
 
     id: cyllindricBase
     position: Qt.vector3d(0, 0, 0)
-    rotation: Quaternion.fromAxisAndAngle(Qt.vector3d(0, 1, 0), baseRotationAngle)
 
     Model {
         id: basePlatformSphere
@@ -85,16 +83,72 @@ Node {
             id: firstPivot
 
             property double positionY: baseDiameterCm / 5
+            property double rotationAngleQ1: 45
+            rotation: Quaternion.fromAxisAndAngle(Qt.vector3d(1, 0, 0), rotationAngleQ1)
+            position: Qt.vector3d(0, positionY, 0)
 
             Model {
                 id: basePlatformCylinder
                 source: "#Cylinder"
                 scale: Qt.vector3d(0.01, (verticalRoot.verticalPlankX * 2 + verticalRoot.verticalPlankWidthCm + 0.01) / 100, 0.01)
                 rotation: Quaternion.fromAxisAndAngle(Qt.vector3d(0, 0, 1), -90)
-                position: Qt.vector3d(0, firstPivot.positionY, 0)
                 materials: PrincipledMaterial {
                     baseColor: '#474747'
                     roughness: 0.2
+                }
+            }
+
+            Node {
+                position: Qt.vector3d(verticalRoot.verticalPlankX + verticalRoot.verticalPlankWidthCm / 2, 0, 0)
+                rotation: Quaternion.fromAxisAndAngle(Qt.vector3d(0, 1, 0), 90)
+
+                Model {
+                    source: "#Cube" 
+                    scale: Qt.vector3d(0.01, 0.001, 0.001)
+                    position: Qt.vector3d(0, 0, 0)
+                    materials: PrincipledMaterial {
+                        baseColor: '#000000'
+                        roughness: 0.2
+                        cullMode: Material.NoCulling
+                    }
+                }
+
+                Model {
+                    source: "#Cube" 
+                    scale: Qt.vector3d(0.001, 0.01, 0.001)
+                    position: Qt.vector3d(0, 0, 0)
+                    materials: PrincipledMaterial {
+                        baseColor: '#000000'
+                        roughness: 0.2
+                        cullMode: Material.NoCulling
+                    }
+                }
+            }
+
+            Node {
+                position: Qt.vector3d(-(verticalRoot.verticalPlankX + verticalRoot.verticalPlankWidthCm / 2), 0, 0)
+                rotation: Quaternion.fromAxisAndAngle(Qt.vector3d(0, 1, 0), 90)
+
+                Model {
+                    source: "#Cube" 
+                    scale: Qt.vector3d(0.01, 0.001, 0.001)
+                    position: Qt.vector3d(0, 0, 0)
+                    materials: PrincipledMaterial {
+                        baseColor: '#000000'
+                        roughness: 0.2
+                        cullMode: Material.NoCulling
+                    }
+                }
+
+                Model {
+                    source: "#Cube" 
+                    scale: Qt.vector3d(0.001, 0.01, 0.001)
+                    position: Qt.vector3d(0, 0, 0)
+                    materials: PrincipledMaterial {
+                        baseColor: '#000000'
+                        roughness: 0.2
+                        cullMode: Material.NoCulling
+                    }
                 }
             }
         }
