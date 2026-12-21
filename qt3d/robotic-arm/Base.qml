@@ -89,7 +89,7 @@ Node {
             Model {
                 id: basePlatformCylinder
                 source: "#Cylinder"
-                scale: Qt.vector3d(0.01, (verticalRoot.verticalPlankX * 2 + verticalRoot.verticalPlankWidthCm) / 100, 0.01)
+                scale: Qt.vector3d(0.01, (verticalRoot.verticalPlankX * 2 + verticalRoot.verticalPlankWidthCm + 0.01) / 100, 0.01)
                 rotation: Quaternion.fromAxisAndAngle(Qt.vector3d(0, 0, 1), -90)
                 position: Qt.vector3d(0, firstPivot.positionY, 0)
                 materials: PrincipledMaterial {
