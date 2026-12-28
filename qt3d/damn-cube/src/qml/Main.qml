@@ -26,7 +26,7 @@ Window {
             
             Label {
                 visible: true
-                text: `position: ${debugCamera.position}`
+                text: `position: ${Game.cubeState.position}`
                 color: "white"
                 font.pixelSize: 16
             }
@@ -66,21 +66,6 @@ Window {
                 gridOpacity: 0.5
             }
         }
-
-        Node {
-            position: Qt.vector3d(0, 3 * 100, -4*100)
-
-
-            PerspectiveCamera {
-                id: debugCamera
-            }
-        }
-
-        // WasdController {
-        //     controlledObject: debugCamera
-        //     speed: 1.0       // базовая скорость
-        //     shiftSpeed: 3.0  // ускорение с зажатым Shift
-        // }
 
         DirectionalLight {
             eulerRotation.x: -45

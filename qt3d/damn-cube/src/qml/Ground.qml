@@ -9,14 +9,14 @@ Node {
     property double xMeters: 20
     property double zMeters: 10
 
-    property double xLinesPerMeter: 1
-    property double zLinesPerMeter: 1
+    property double xLineSpacingMeters: 1
+    property double zLineSpacingMeters: 1
 
-    readonly property double xLineCount: xMeters / xLinesPerMeter + 1
-    readonly property double zLineCount: zMeters / zLinesPerMeter + 1
+    readonly property double xLineCount: xMeters / xLineSpacingMeters + 1
+    readonly property double zLineCount: zMeters / zLineSpacingMeters + 1
 
-    readonly property double xOriginUnits: root.position.x + -xMeters * RenderConstants.unitsPerMeter / 2
-    readonly property double zOriginUnits: root.position.z + -zMeters * RenderConstants.unitsPerMeter / 2
+    readonly property double xOriginUnits: -xMeters * RenderConstants.unitsPerMeter / 2
+    readonly property double zOriginUnits: -zMeters * RenderConstants.unitsPerMeter / 2
 
     readonly property double lineWidthCm: 3
         
@@ -38,7 +38,7 @@ Node {
                 readonly property double cubeSingleCm: RenderConstants.unitsPerMeter / 100 / 100
                 source: "#Cube" 
                 scale: Qt.vector3d(cubeSingleCm * lineWidthCm, cubeSingleCm * lineWidthCm, cubeSingleCm * zMeters * 100)
-                position: Qt.vector3d(root.xOriginUnits + index * root.xLinesPerMeter * RenderConstants.unitsPerMeter, root.position.y, root.position.z)
+                position: Qt.vector3d(root.xOriginUnits + index * root.xLinesPerMeter * RenderConstants.unitsPerMeter, 0, 0)
                 materials: PrincipledMaterial {
                     baseColor: '#ffffff'
                     roughness: 0.2
@@ -70,7 +70,7 @@ Node {
                 readonly property double cubeSingleCm: RenderConstants.unitsPerMeter / 100 / 100
                 source: "#Cube" 
                 scale: Qt.vector3d(cubeSingleCm * xMeters * 100, cubeSingleCm * lineWidthCm, cubeSingleCm * lineWidthCm)
-                position: Qt.vector3d(root.position.x, root.position.y, root.zOriginUnits + index * root.zLinesPerMeter * RenderConstants.unitsPerMeter)
+                position: Qt.vector3d(0, 0, root.zOriginUnits + index * root.zLinesPerMeter * RenderConstants.unitsPerMeter)
                 materials: PrincipledMaterial {
                     baseColor: '#ff0000'
                     roughness: 0.2

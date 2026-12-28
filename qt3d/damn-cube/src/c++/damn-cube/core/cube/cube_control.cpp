@@ -9,10 +9,12 @@ void CubeControl::step(double dt, const CubeControlInput& input, CubeState &stat
 
   } else if (input.left) {
     const auto deg_dt = deg_per_second * dt;
-    state.setRotation(QQuaternion::fromAxisAndAngle(QVector3D(0, 1, 0), deg_dt) * state.rotation());
+    const auto rotation = QQuaternion::fromAxisAndAngle(QVector3D(0, 1, 0), deg_dt);
+    state.setRotation((rotation * state.rotation()).normalized());
   } else if (input.right) {
     const auto deg_dt = deg_per_second * dt;
-    state.setRotation(QQuaternion::fromAxisAndAngle(QVector3D(0, 1, 0), -deg_dt) * state.rotation());
+    const auto rotation = QQuaternion::fromAxisAndAngle(QVector3D(0, 1, 0), -deg_dt);
+    state.setRotation((rotation * state.rotation()).normalized());
   }
 
   if (input.forward && input.backward) {
