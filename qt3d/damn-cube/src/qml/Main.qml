@@ -8,14 +8,17 @@ import QtQuick3D.Helpers
 import DamnCube
 
 Window {
+    id: window
     width: 1000
     height: 700
     visible: true
     title: "Terrain Explorer"
 
+    property bool cameraSwitcher: false
+
     View3D {
         anchors.fill: parent
-        camera: debugCamera
+        camera: window.cameraSwitcher ? debugCamera : damnCube.cubeCamera
 
         RowLayout {
             anchors.left: parent.left
@@ -34,6 +37,24 @@ Window {
             clearColor: "#252830"
         }
 
+        FrameAnimation {
+            running: true
+
+            onTriggered: {
+                // console.log("Delta time:", frameTime)
+                Game.step(frameTime)
+            }
+        }
+
+        DamnCube {
+            id: damnCube
+            cubeState: Game.cubeState
+        }
+
+        CubeKeyboardInput {
+            handler: Game.cubeInputHandler
+        }
+
         Ground {
             position: Qt.vector3d(0, 0, 0)
             AxisHelper {
@@ -47,7 +68,6 @@ Window {
         }
 
         Node {
-            // eulerRotation.x: -30
             position: Qt.vector3d(0, 3 * 100, -4*100)
 
 
@@ -56,17 +76,26 @@ Window {
             }
         }
 
-        WasdController {
-            controlledObject: debugCamera
-            speed: 1.0       // базовая скорость
-            shiftSpeed: 3.0  // ускорение с зажатым Shift
-        }
+        // WasdController {
+        //     controlledObject: debugCamera
+        //     speed: 1.0       // базовая скорость
+        //     shiftSpeed: 3.0  // ускорение с зажатым Shift
+        // }
 
         DirectionalLight {
-            eulerRotation.x: -90
-            position: Qt.vector3d(0, 100 * 100, 0)
+            eulerRotation.x: -45
+            position: Qt.vector3d(-100*10, 10 * 100, 0)
             // eulerRotation.y: -35
             brightness: 1
+        }
+    }
+
+    Shortcut {
+        sequence: "F1"
+        autoRepeat: false
+
+        onActivated: {
+            window.cameraSwitcher = !window.cameraSwitcher
         }
     }
 }

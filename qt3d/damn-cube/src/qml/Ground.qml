@@ -24,11 +24,11 @@ Node {
         model: xLineCount
         
         Component.onCompleted: {
-            console.log(`[GROUND] xLineCount: ${xLineCount}`)
-            console.log(`[GROUND] RenderConstants: ${RenderConstants}`)
-            console.log(`[GROUND] RenderConstants.unitsPerMeter: ${RenderConstants.unitsPerMeter}`)
-            console.log(`[GROUND] root.xOriginUnits: ${root.xOriginUnits}`)
-            console.log(`[GROUND] root.zOriginUnits: ${root.zOriginUnits}`)
+            // console.log(`[GROUND] xLineCount: ${xLineCount}`)
+            // console.log(`[GROUND] RenderConstants: ${RenderConstants}`)
+            // console.log(`[GROUND] RenderConstants.unitsPerMeter: ${RenderConstants.unitsPerMeter}`)
+            // console.log(`[GROUND] root.xOriginUnits: ${root.xOriginUnits}`)
+            // console.log(`[GROUND] root.zOriginUnits: ${root.zOriginUnits}`)
         }
 
         delegate: Node {
@@ -46,7 +46,7 @@ Node {
                 }
 
                 Component.onCompleted: {
-                    console.log(`[GROUND] ${index}: ${position}`)
+                    // console.log(`[GROUND] ${index}: ${position}`)
                 }
             }
         }
@@ -56,11 +56,11 @@ Node {
         model: zLineCount
         
         Component.onCompleted: {
-            console.log(`[GROUND] xLineCount: ${xLineCount}`)
-            console.log(`[GROUND] RenderConstants: ${RenderConstants}`)
-            console.log(`[GROUND] RenderConstants.unitsPerMeter: ${RenderConstants.unitsPerMeter}`)
-            console.log(`[GROUND] root.xOriginUnits: ${root.xOriginUnits}`)
-            console.log(`[GROUND] root.zOriginUnits: ${root.zOriginUnits}`)
+            // console.log(`[GROUND] xLineCount: ${xLineCount}`)
+            // console.log(`[GROUND] RenderConstants: ${RenderConstants}`)
+            // console.log(`[GROUND] RenderConstants.unitsPerMeter: ${RenderConstants.unitsPerMeter}`)
+            // console.log(`[GROUND] root.xOriginUnits: ${root.xOriginUnits}`)
+            // console.log(`[GROUND] root.zOriginUnits: ${root.zOriginUnits}`)
         }
 
         delegate: Node {
@@ -78,7 +78,7 @@ Node {
                 }
 
                 Component.onCompleted: {
-                    console.log(`[GROUND] ${index}: ${position}`)
+                    // console.log(`[GROUND] ${index}: ${position}`)
                 }
             }
         }
