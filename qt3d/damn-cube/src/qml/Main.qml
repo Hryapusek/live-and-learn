@@ -1,4 +1,6 @@
 import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick3D
 import QtQuick3D.Helpers
@@ -15,12 +17,34 @@ Window {
         anchors.fill: parent
         camera: debugCamera
 
+        RowLayout {
+            anchors.left: parent.left
+            anchors.top: parent.top
+            
+            Label {
+                visible: true
+                text: `position: ${debugCamera.position}`
+                color: "white"
+                font.pixelSize: 16
+            }
+        }
+
         environment: SceneEnvironment {
             backgroundMode: SceneEnvironment.Color
             clearColor: "#252830"
         }
 
-        Ground {}
+        Ground {
+            position: Qt.vector3d(0, 0, 0)
+            AxisHelper {
+                enableAxisLines: true
+                enableXZGrid: true
+                enableXYGrid: false
+                enableYZGrid: false
+                gridColor: Qt.rgba(0.8, 0.8, 0.8, 1)
+                gridOpacity: 0.5
+            }
+        }
 
         Node {
             // eulerRotation.x: -30
