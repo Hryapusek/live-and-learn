@@ -4,22 +4,18 @@
 #include <Jolt/Math/Quat.h>
 #include <Jolt/Math/Vec3.h>
 
-struct Body {
-  JPH::Vec3 position;
-  JPH::Quat rotation;
-};
-
-struct WorldState {
-  Body cube;
-};
-
 class PhysicsTimeControl {
   public:
-    PhysicsTimeControl(double updateFrequency);
+    PhysicsTimeControl(double updateFrequency, std::function<void(double)> step_function);
 
     void step(double dt);
 
   private:
-    double m_simulationStepMs;
-    double m_currentTimeMs;
+    void step();
+
+    double m_simulationStepSec;
+    std::function<void(double)> m_step_function;
+
+    double m_currentTimeMs{0};
+    double m_currentFrameTimeMs{0};
 };

@@ -8,7 +8,17 @@
 #include <Jolt/Core/TempAllocator.h>
 #include <Jolt/Core/JobSystemThreadPool.h>
 #include <Jolt/Physics/PhysicsSystem.h>
-#include "physics/physics_time_control.h"
+
+#include <damn-cube/physics/physics_time_control.h>
+
+struct Body {
+  JPH::Vec3 position;
+  JPH::Quat rotation;
+};
+
+struct WorldState {
+  Body cube;
+};
 
 class World
 {
@@ -21,7 +31,10 @@ class World
 
  private:
   void init_objects();
+  std::function<void(double)> make_step_function();
 
+  // step should not be called is current object is destroyed
+  PhysicsTimeControl m_timeControl;
   WorldState m_latestState;
 
   JPH::TempAllocatorImpl temp_allocator = JPH::TempAllocatorImpl(10 * 1'024 * 1'024);

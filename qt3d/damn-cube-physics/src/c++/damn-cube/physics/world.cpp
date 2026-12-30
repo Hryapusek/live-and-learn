@@ -6,6 +6,7 @@
 #include <qvectornd.h>
 
 World::World()
+  : m_timeControl(60, make_step_function())
 {
   physics_system
     .Init(1'024, 0, 1'024, 1'024, m_bpLayerInterface, m_objectVsBpFilter, m_objectPairFilter);
@@ -21,7 +22,7 @@ void World::init_objects()
 
   // 1. Создаём пол (статичный параллелепипед)
   // В Jolt размеры задаются от центра до грани (half-extents).
-  JPH::BoxShapeSettings floor_shape_settings(JPH::Vec3(10.0f, 0.01f, 10.0f));
+  JPH::BoxShapeSettings floor_shape_settings(JPH::Vec3(5.0f, 0.01f, 5.0f));
   JPH::ShapeRefC floor_shape = floor_shape_settings.Create().Get();
 
   // Ставим центр пола на Y = -1.0, чтобы его верхняя поверхность оказалась ровно на Y = 0.0
@@ -66,23 +67,27 @@ void World::init_objects()
   physics_system.OptimizeBroadPhase();
 }
 
-void World::step(double dt)
+void World::step(double dt) { m_timeControl.step(dt); }
+
+WorldState const& World::state() { return m_latestState; }
+
+std::function<void(double)> World::make_step_function()
 {
-  auto new_state = m_latestState;
+  return std::function<void(double)> {
+    [this](double dt) {
+      auto new_state = m_latestState;
 
-  int const collisionSteps = 1;
-  physics_system.Update(dt, collisionSteps, &temp_allocator, &job_system);
+      int const collisionSteps = 1;
+      physics_system.Update(dt, collisionSteps, &temp_allocator, &job_system);
 
-  // 2. Забираем трансформацию куба, только если он ещё движется (не уснул)
-  JPH::BodyInterface& body_interface = physics_system.GetBodyInterface();
-  if(body_interface.IsActive(m_cubeBodyId)) {
-    new_state.cube.position = body_interface.GetCenterOfMassPosition(m_cubeBodyId);
-    new_state.cube.rotation = body_interface.GetRotation(m_cubeBodyId);
-  }
+      // 2. Забираем трансформацию куба, только если он ещё движется (не уснул)
+      JPH::BodyInterface& body_interface = physics_system.GetBodyInterface();
+      if(body_interface.IsActive(m_cubeBodyId)) {
+        new_state.cube.position = body_interface.GetCenterOfMassPosition(m_cubeBodyId);
+        new_state.cube.rotation = body_interface.GetRotation(m_cubeBodyId);
+      }
 
-  m_latestState = new_state;
-}
-
-WorldState const& World::state() {
-  return m_latestState;
+      m_latestState = new_state;
+    }
+  };
 }

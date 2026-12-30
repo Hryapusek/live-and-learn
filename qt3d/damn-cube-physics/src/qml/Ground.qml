@@ -38,7 +38,7 @@ Node {
                 readonly property double cubeSingleCm: RenderConstants.unitsPerMeter / 100 / 100
                 source: "#Cube" 
                 scale: Qt.vector3d(cubeSingleCm * lineWidthCm, cubeSingleCm * lineWidthCm, cubeSingleCm * zMeters * 100)
-                position: Qt.vector3d(root.xOriginUnits + index * root.xLinesPerMeter * RenderConstants.unitsPerMeter, 0, 0)
+                position: Qt.vector3d(root.xOriginUnits + index * root.xLineSpacingMeters * RenderConstants.unitsPerMeter, 0, 0)
                 materials: PrincipledMaterial {
                     baseColor: '#ffffff'
                     roughness: 0.2
@@ -46,7 +46,7 @@ Node {
                 }
 
                 Component.onCompleted: {
-                    // console.log(`[GROUND] ${index}: ${position}`)
+                    console.log(`[GROUND] ${index}: ${position}`)
                 }
             }
         }
@@ -70,7 +70,7 @@ Node {
                 readonly property double cubeSingleCm: RenderConstants.unitsPerMeter / 100 / 100
                 source: "#Cube" 
                 scale: Qt.vector3d(cubeSingleCm * xMeters * 100, cubeSingleCm * lineWidthCm, cubeSingleCm * lineWidthCm)
-                position: Qt.vector3d(0, 0, root.zOriginUnits + index * root.zLinesPerMeter * RenderConstants.unitsPerMeter)
+                position: Qt.vector3d(0, 0, root.zOriginUnits + index * root.zLineSpacingMeters * RenderConstants.unitsPerMeter)
                 materials: PrincipledMaterial {
                     baseColor: '#ff0000'
                     roughness: 0.2
