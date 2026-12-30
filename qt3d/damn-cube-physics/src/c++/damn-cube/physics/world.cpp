@@ -4,6 +4,8 @@
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
 #include <Jolt/Math/MathTypes.h>
 #include <qvectornd.h>
+#include <spdlog/spdlog.h>
+#include <stdexcept>
 
 World::World()
   : m_timeControl(60, make_step_function())
@@ -69,13 +71,20 @@ void World::init_objects()
 
 void World::step(double dt) { m_timeControl.step(dt); }
 
-WorldState const& World::state() { return m_latestState; }
+WorldState const& World::state() { 
+  if (! m_latestState.has_value()) {
+    spdlog::critical("Access of uninitialized value m_latestState detected");
+    throw std::runtime_error("Access of uninitialized value m_latestState detected");
+  }
+
+  return *m_latestState;
+}
 
 std::function<void(double)> World::make_step_function()
 {
   return std::function<void(double)> {
     [this](double dt) {
-      auto new_state = m_latestState;
+      auto new_state = m_latestState.value_or(WorldState{});
 
       int const collisionSteps = 1;
       physics_system.Update(dt, collisionSteps, &temp_allocator, &job_system);
@@ -87,6 +96,7 @@ std::function<void(double)> World::make_step_function()
         new_state.cube.rotation = body_interface.GetRotation(m_cubeBodyId);
       }
 
+      m_prevState = m_latestState;
       m_latestState = new_state;
     }
   };

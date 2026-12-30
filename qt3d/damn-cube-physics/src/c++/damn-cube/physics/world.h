@@ -10,6 +10,7 @@
 #include <Jolt/Physics/PhysicsSystem.h>
 
 #include <damn-cube/physics/physics_time_control.h>
+#include <optional>
 
 struct Body {
   JPH::Vec3 position;
@@ -35,7 +36,8 @@ class World
 
   // step should not be called is current object is destroyed
   PhysicsTimeControl m_timeControl;
-  WorldState m_latestState;
+  std::optional<WorldState> m_prevState;
+  std::optional<WorldState> m_latestState;
 
   JPH::TempAllocatorImpl temp_allocator = JPH::TempAllocatorImpl(10 * 1'024 * 1'024);
   JPH::JobSystemThreadPool job_system = JPH::JobSystemThreadPool(
