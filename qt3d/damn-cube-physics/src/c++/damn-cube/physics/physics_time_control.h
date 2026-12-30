@@ -10,6 +10,9 @@ class PhysicsTimeControl {
 
     void step(double dt);
 
+    /// @return (0..1] value
+    double interpolation_coefficient();
+
   private:
     void step();
 
