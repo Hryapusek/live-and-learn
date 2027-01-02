@@ -7,6 +7,8 @@
 #include <spdlog/spdlog.h>
 #include <stdexcept>
 
+#include <damn-cube/physics/interpolation.h>
+
 World::World()
   : m_timeControl(60, make_step_function())
 {
@@ -31,9 +33,6 @@ void World::init_objects()
   std::random_device rd;
   std::mt19937 gen(rd());
 
-  // 2. Define the range [min, max)
-  std::uniform_real_distribution<float> dist(0.0f, 360.0f);
-
   JPH::BodyCreationSettings floor_settings(
     floor_shape,
     JPH::RVec3(),
@@ -51,7 +50,7 @@ void World::init_objects()
   JPH::BodyCreationSettings cube_settings(
     new JPH::BoxShape(JPH::Vec3(0.5f, 0.5f, 0.5f)),
     JPH::RVec3(0.0_r, 5.0_r, 0.0_r),  // Спавним на высоте 5 метров
-    JPH::Quat::sEulerAngles(JPH::Vec3Arg(dist(gen), dist(gen), dist(gen))),
+    JPH::Quat::sRandom(gen),
     JPH::EMotionType::Dynamic,
     Layers::MOVING
   );
@@ -71,10 +70,14 @@ void World::init_objects()
 
 void World::step(double dt) { m_timeControl.step(dt); }
 
-WorldState const& World::state() { 
+WorldState World::state() { 
   if (! m_latestState.has_value()) {
     spdlog::critical("Access of uninitialized value m_latestState detected");
     throw std::runtime_error("Access of uninitialized value m_latestState detected");
+  }
+
+  if (m_prevState) {
+    return interpolate(*m_prevState, *m_latestState, m_timeControl.interpolation_coefficient());
   }
 
   return *m_latestState;

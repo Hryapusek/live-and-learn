@@ -1,25 +1,10 @@
 #pragma once
 
-#include <damn-cube/physics/prelude.h>
-
-#include <Jolt/Jolt.h>
-#include <Jolt/RegisterTypes.h>
-#include <Jolt/Core/Factory.h>
-#include <Jolt/Core/TempAllocator.h>
-#include <Jolt/Core/JobSystemThreadPool.h>
-#include <Jolt/Physics/PhysicsSystem.h>
-
-#include <damn-cube/physics/physics_time_control.h>
 #include <optional>
 
-struct Body {
-  JPH::Vec3 position;
-  JPH::Quat rotation;
-};
-
-struct WorldState {
-  Body cube;
-};
+#include <damn-cube/physics/prelude.h>
+#include <damn-cube/physics/physics_time_control.h>
+#include <damn-cube/physics/state.h>
 
 class World
 {
@@ -28,9 +13,17 @@ class World
   
   void step(double dt);
 
-  WorldState const& state();
+  WorldState state();
 
  private:
+  static unsigned int num_threads() {
+    if (std::thread::hardware_concurrency() > 1) {
+      return std::thread::hardware_concurrency() - 1;
+    }
+
+    return 2;
+  }
+
   void init_objects();
   std::function<void(double)> make_step_function();
 
@@ -43,12 +36,12 @@ class World
   JPH::JobSystemThreadPool job_system = JPH::JobSystemThreadPool(
     JPH::cMaxPhysicsJobs,
     JPH::cMaxPhysicsBarriers,
-    std::thread::hardware_concurrency() - 1
+    num_threads()
   );
-  JPH::PhysicsSystem physics_system;
   BPLayerInterfaceImpl m_bpLayerInterface;
   ObjectVsBroadPhaseLayerFilterImpl m_objectVsBpFilter;
   ObjectLayerPairFilterImpl m_objectPairFilter;
+  JPH::PhysicsSystem physics_system;
 
   JPH::BodyID m_floorBodyId;
   JPH::BodyID m_cubeBodyId;

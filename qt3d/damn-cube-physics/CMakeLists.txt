@@ -45,7 +45,8 @@ qt_add_qml_module(damn-cube
         src/c++/damn-cube/core/logger/logger.cpp
         src/c++/damn-cube/core/game.cpp
         src/c++/damn-cube/physics/world.cpp
-        src/c++/damn-cube/physics/physics_time_control.cpp src/c++/damn-cube/core/game.cpp
+        src/c++/damn-cube/physics/physics_time_control.cpp
+        src/c++/damn-cube/physics/interpolation.cpp
 )
 
 target_link_libraries(damn-cube PRIVATE

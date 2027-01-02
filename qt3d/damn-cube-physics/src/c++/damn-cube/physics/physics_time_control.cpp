@@ -11,11 +11,15 @@ PhysicsTimeControl::PhysicsTimeControl(
 
 void PhysicsTimeControl::step(double dt)
 {
-  m_currentFrameTimeMs += dt;
+  m_currentFrameTimeSec += dt;
 
-  while(m_currentTimeMs < m_currentFrameTimeMs) {
+  while(m_currentTimeSec < m_currentFrameTimeSec) {
     step();
   }
+}
+
+double PhysicsTimeControl::interpolation_coefficient() {
+  return 1.0 - (m_currentTimeSec - m_currentFrameTimeSec) / m_simulationStepSec;
 }
 
 void PhysicsTimeControl::step()
@@ -26,5 +30,5 @@ void PhysicsTimeControl::step()
   }
 
   m_step_function(m_simulationStepSec);
-  m_currentTimeMs += m_simulationStepSec;
+  m_currentTimeSec += m_simulationStepSec;
 }

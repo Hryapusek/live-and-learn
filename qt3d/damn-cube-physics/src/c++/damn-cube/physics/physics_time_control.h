@@ -1,8 +1,6 @@
 #pragma once
 
-#include <Jolt/Jolt.h>
-#include <Jolt/Math/Quat.h>
-#include <Jolt/Math/Vec3.h>
+#include <functional>
 
 class PhysicsTimeControl {
   public:
@@ -19,6 +17,6 @@ class PhysicsTimeControl {
     double m_simulationStepSec;
     std::function<void(double)> m_step_function;
 
-    double m_currentTimeMs{0};
-    double m_currentFrameTimeMs{0};
+    double m_currentTimeSec{0};
+    double m_currentFrameTimeSec{0};
 };
